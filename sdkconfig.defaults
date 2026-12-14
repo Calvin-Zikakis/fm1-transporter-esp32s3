@@ -1,0 +1,24 @@
+# Console on UART0 only: the internal USB PHY (GPIO19/20) belongs to the FM-1.
+CONFIG_ESP_CONSOLE_UART_DEFAULT=y
+CONFIG_ESP_CONSOLE_SECONDARY_NONE=y
+CONFIG_ESP_CONSOLE_UART_BAUDRATE=115200
+
+# Timing: 240 MHz cycle counter for the bit-banged key, 1 ms ticks.
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y
+CONFIG_FREERTOS_HZ=1000
+CONFIG_COMPILER_OPTIMIZATION_PERF=y
+
+# Core 1 busy-waits through the key and pulse phases without yielding.
+CONFIG_ESP_TASK_WDT_EN=n
+CONFIG_ESP_INT_WDT_TIMEOUT_MS=1000
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192
+
+# Shorten the gap between the last calibration pulse and the first bus
+# reset (defaults 250 / 30 / 30 ms). Tested: enumeration 91 ms after handoff.
+CONFIG_USB_HOST_DEBOUNCE_DELAY_MS=20
+CONFIG_USB_HOST_RESET_HOLD_MS=20
+CONFIG_USB_HOST_RESET_RECOVERY_MS=10
+
+# Keep ESP-IDF's own output off the shared UART (it goes to the RAM log).
+CONFIG_LOG_DEFAULT_LEVEL_WARN=y
+CONFIG_BOOTLOADER_LOG_LEVEL_WARN=y

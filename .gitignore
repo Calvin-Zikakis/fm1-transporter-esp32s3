@@ -1,0 +1,19 @@
+# Build output
+.pio/
+build/
+sdkconfig
+sdkconfig.*
+!sdkconfig.defaults
+managed_components/
+dependencies.lock
+
+# JieLi's loader blob: fetched by tools/fetch_loader.py, never committed
+loader/*.bin
+
+# FM-1 firmware packages, flash dumps and session logs stay local
+*.fwsc
+*.bin
+/logs/
+/backups/
+__pycache__/
+.DS_Store

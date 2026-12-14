@@ -1,0 +1,129 @@
+# fm1_transporter_recover.py (MvaveFM1Unbricker 331f848) through tools/fm1_s3_recover.py
+
+### dump (double read + analysis)
+2026-12-14 10:42:04,591 INFO    Transporter data port /dev/cu.wchusbserial110
+2026-12-14 10:42:04,591 INFO    Waiting up to 60 s for the FM-1 (status) ...
+2026-12-14 10:42:04,602 INFO    Status      uboot=1 v15=0 loader=1 loader_running=1
+2026-12-14 10:42:04,617 INFO    Info        OK key=980F type=3 id=B36014
+2026-12-14 10:42:04,617 INFO    Chip key 980F and flash B36014 (1 MiB): this is an FM-1 in UBOOT
+2026-12-14 10:42:04,617 INFO    Reading the whole flash (0x0..0xFFFFF), twice
+2026-12-14 10:43:35,658 INFO      read 1 sha256 5132e9376fd94b513d2c935386e8fdcef07d936ad9232bfd3a9aaf5a50294c9a
+2026-12-14 10:45:06,697 INFO      read 2 sha256 5132e9376fd94b513d2c935386e8fdcef07d936ad9232bfd3a9aaf5a50294c9a
+2026-12-14 10:45:06,700 INFO    Dump OK     backups/fm1-transporter-dump-20261214-104506.bin
+2026-12-14 10:45:06,701 INFO      sha256 5132e9376fd94b513d2c935386e8fdcef07d936ad9232bfd3a9aaf5a50294c9a  crc32 2AB8671E (both reads identical)
+2026-12-14 10:45:06,704 INFO    FM-1 flash analysis (fm1_transporter_recover 1.1.0)
+2026-12-14 10:45:06,704 INFO      dump     backups/fm1-transporter-dump-20261214-104506.bin
+2026-12-14 10:45:06,704 INFO      sha256   5132e9376fd94b513d2c935386e8fdcef07d936ad9232bfd3a9aaf5a50294c9a   crc32 2AB8671E
+2026-12-14 10:45:06,704 INFO      package  V15        srjci3.fwsc  FM-1_015 = official M-VAVE V15 (sha256 verified)
+2026-12-14 10:45:06,704 INFO    
+2026-12-14 10:45:06,704 INFO    (a) Head 0x00000..0x03FFF (SPL; never written)
+2026-12-14 10:45:06,704 INFO      sha256 8f5228c2d6ea2068838ef4916f946bea877d14b07e6cfca49e41957f4c7b234f
+2026-12-14 10:45:06,704 INFO      head DIFFERS from V15 in sectors 0x00000 0x01000 0x02000 0x03000 (this tool never writes the head)
+2026-12-14 10:45:06,704 INFO    
+2026-12-14 10:45:06,704 INFO    (b) Application 0x04000..0x92FFF (143 sectors of 4 KiB)
+2026-12-14 10:45:06,704 INFO      0x04000..0x91FFF  142 sectors  other
+2026-12-14 10:45:06,704 INFO      0x92000..0x92FFF    1 sector  other (0xFF padding)
+2026-12-14 10:45:06,705 INFO      no torn sector
+2026-12-14 10:45:06,705 INFO      0x92000 ends in 0xFF from +0x52A (not a page boundary: image padding, not counted as torn)
+2026-12-14 10:45:06,705 INFO      erased sectors: 0
+2026-12-14 10:45:06,705 INFO      V15          0/143 sectors equal, last sector equal to V15: none
+2026-12-14 10:45:06,705 INFO    
+2026-12-14 10:45:06,705 INFO    (c) Staged update loader
+2026-12-14 10:45:06,705 INFO      area 0xE0000..0xE4EFF
+2026-12-14 10:45:06,705 INFO        outer header CRC   valid
+2026-12-14 10:45:06,705 INFO        length 0x2011 (8209), name 'LOADER.BIN', flag 0x41, dcrc 0xFFFF
+2026-12-14 10:45:06,705 INFO        body 0xE0020..0xE2030 within the area
+2026-12-14 10:45:06,705 INFO        inner load address 0x01C0A800
+2026-12-14 10:45:06,705 INFO        marker FELUCCA-LOADER-1 present
+2026-12-14 10:45:06,705 INFO        trailing bytes     erased
+2026-12-14 10:45:06,705 INFO        => loader intact
+2026-12-14 10:45:06,705 INFO    
+2026-12-14 10:45:06,705 INFO    (d) Update records (4K - 256 in 0x93000..0xFC000, magic 0x5441)
+2026-12-14 10:45:06,705 INFO      0xE4F00  CRC valid, identity 'ota-FM-1_015', area 0xE0000  => valid
+2026-12-14 10:45:06,705 INFO    
+2026-12-14 10:45:06,705 INFO    (e) Device data 0x93000..0xFFFFF
+2026-12-14 10:45:06,705 INFO      FELU object at 0x9E000: type 0x10004, seq 2, len 0xC8
+2026-12-14 10:45:06,705 INFO      FELU object at 0xA0000: type 0x1B, seq 1, len 0xD8
+2026-12-14 10:45:06,705 INFO      FELU object at 0xC4000: type 0xF, seq 3, len 0x178
+2026-12-14 10:45:06,705 INFO      erased 0x9D000..0x9DFFF (1 sector)
+2026-12-14 10:45:06,705 INFO      erased 0xA9000..0xC1FFF (25 sectors)
+2026-12-14 10:45:06,705 INFO      erased 0xC5000..0xD9FFF (21 sectors)
+2026-12-14 10:45:06,705 INFO      erased 0xE3000..0xE3FFF (1 sector)
+2026-12-14 10:45:06,706 INFO      erased 0xE5000..0xEBFFF (7 sectors)
+2026-12-14 10:45:06,706 INFO      erased 0xFC000..0xFFFFF (4 sectors)
+2026-12-14 10:45:06,706 INFO    
+2026-12-14 10:45:06,706 INFO    (f) Verdict
+2026-12-14 10:45:06,706 INFO      resume state intact (loader + record valid): record 0xE4F00 'ota-FM-1_015' -> loader 0xE0000. If the unit still showed no USB device at power-on, the chip did not act on this record (the SPL does not honour the flash record on a cold boot, as seen 2026-10-09): the app must be rewritten.
+2026-12-14 10:45:06,706 INFO      head DIFFERS from V15
+2026-12-14 10:45:06,706 INFO      no torn sector
+2026-12-14 10:45:06,706 INFO    Analysis saved to backups/fm1-transporter-dump-20261214-104506.txt
+2026-12-14 10:45:06,708 INFO    
+
+### restore dry run
+2026-12-14 10:45:48,544 INFO    Step 1/4: package
+2026-12-14 10:45:48,545 INFO    Package     srjci3.fwsc
+2026-12-14 10:45:48,545 INFO      file sha256      db1642b2b6fa5c2cccb11ffd13878068bb28601678d3644049f99dc40e7edb8a
+2026-12-14 10:45:48,545 INFO      identity         FM-1_015  = official M-VAVE V15 (sha256 verified)
+2026-12-14 10:45:48,545 INFO      firmware region  0x4000..0x92FFF (0x8F000 bytes)
+2026-12-14 10:45:48,545 INFO      flash.bin        offset 0x400 in the logical image, 0x93000 bytes
+2026-12-14 10:45:48,545 INFO      firmware sha256  6edf3c37fb5bbbc33607c89375ee024d5477c17914d72221c8c68e58a8255686
+2026-12-14 10:45:48,545 INFO      file sha256 = the genuine V15 FM-1.fwsc (informational)
+2026-12-14 10:45:48,546 INFO    V15 hash verified.
+2026-12-14 10:45:48,546 INFO    Step 2/4: reference dump
+2026-12-14 10:45:48,546 INFO    Package flash image 0x0..0x92FFF sha256 c1068a403c04a637...; 147 sectors differ from --ref: 0x00000 0x01000 0x02000 0x03000 0x04000 0x05000 0x06000 0x07000 0x08000 0x09000 0x0A000 0x0B000 0x0C000 0x0D000 0x0E000 0x0F000 0x10000 0x11000 0x12000 0x13000 0x14000 0x15000 0x16000 0x17000 0x18000 0x19000 0x1A000 0x1B000 0x1C000 0x1D000 0x1E000 0x1F000 0x20000 0x21000 0x22000 0x23000 0x24000 0x25000 0x26000 0x27000 0x28000 0x29000 0x2A000 0x2B000 0x2C000 0x2D000 0x2E000 0x2F000 0x30000 0x31000 0x32000 0x33000 0x34000 0x35000 0x36000 0x37000 0x38000 0x39000 0x3A000 0x3B000 0x3C000 0x3D000 0x3E000 0x3F000 0x40000 0x41000 0x42000 0x43000 0x44000 0x45000 0x46000 0x47000 0x48000 0x49000 0x4A000 0x4B000 0x4C000 0x4D000 0x4E000 0x4F000 0x50000 0x51000 0x52000 0x53000 0x54000 0x55000 0x56000 0x57000 0x58000 0x59000 0x5A000 0x5B000 0x5C000 0x5D000 0x5E000 0x5F000 0x60000 0x61000 0x62000 0x63000 0x64000 0x65000 0x66000 0x67000 0x68000 0x69000 0x6A000 0x6B000 0x6C000 0x6D000 0x6E000 0x6F000 0x70000 0x71000 0x72000 0x73000 0x74000 0x75000 0x76000 0x77000 0x78000 0x79000 0x7A000 0x7B000 0x7C000 0x7D000 0x7E000 0x7F000 0x80000 0x81000 0x82000 0x83000 0x84000 0x85000 0x86000 0x87000 0x88000 0x89000 0x8A000 0x8B000 0x8C000 0x8D000 0x8E000 0x8F000 0x90000 0x91000 0x92000
+2026-12-14 10:45:48,546 WARNING NOTE: the package's head differs from the device's in sectors 0x00000 0x01000 0x02000 0x03000. The head 0x0000..0x3FFF is NEVER written; only the application sectors are.
+2026-12-14 10:45:48,546 INFO    Sectors to write in 0x4000..0x92FFF: 143
+2026-12-14 10:45:48,579 INFO    Transporter data port /dev/cu.wchusbserial110
+2026-12-14 10:45:48,579 INFO    Step 3/4: Transporter
+2026-12-14 10:45:48,580 INFO    Waiting up to 60 s for the FM-1 (status) ...
+2026-12-14 10:45:48,590 INFO    Status      uboot=1 v15=0 loader=1 loader_running=1
+2026-12-14 10:45:48,590 INFO    Step 4/4: dry run
+2026-12-14 10:45:48,605 INFO    Info        OK key=980F type=3 id=B36014
+2026-12-14 10:45:48,605 INFO    Chip key 980F and flash B36014 (1 MiB): this is an FM-1 in UBOOT
+2026-12-14 10:45:48,605 INFO    Fresh full read ...
+2026-12-14 10:47:19,644 INFO    Package region 0x0..0x92FFF equals --ref; device-data sectors changed since --ref: none
+2026-12-14 10:47:19,644 INFO    DRY RUN: nothing written (add --write to write 143 sectors)
+2026-12-14 10:47:19,646 INFO    
+
+### restore --write
+2026-12-14 10:47:57,895 INFO    Step 1/4: package
+2026-12-14 10:47:57,897 INFO    Package     srjci3.fwsc
+2026-12-14 10:47:57,897 INFO      file sha256      db1642b2b6fa5c2cccb11ffd13878068bb28601678d3644049f99dc40e7edb8a
+2026-12-14 10:47:57,897 INFO      identity         FM-1_015  = official M-VAVE V15 (sha256 verified)
+2026-12-14 10:47:57,897 INFO      firmware region  0x4000..0x92FFF (0x8F000 bytes)
+2026-12-14 10:47:57,898 INFO      flash.bin        offset 0x400 in the logical image, 0x93000 bytes
+2026-12-14 10:47:57,898 INFO      firmware sha256  6edf3c37fb5bbbc33607c89375ee024d5477c17914d72221c8c68e58a8255686
+2026-12-14 10:47:57,898 INFO      file sha256 = the genuine V15 FM-1.fwsc (informational)
+2026-12-14 10:47:57,898 INFO    V15 hash verified.
+2026-12-14 10:47:57,898 INFO    Step 2/4: reference dump
+2026-12-14 10:47:57,899 INFO    Package flash image 0x0..0x92FFF sha256 c1068a403c04a637...; 147 sectors differ from --ref: 0x00000 0x01000 0x02000 0x03000 0x04000 0x05000 0x06000 0x07000 0x08000 0x09000 0x0A000 0x0B000 0x0C000 0x0D000 0x0E000 0x0F000 0x10000 0x11000 0x12000 0x13000 0x14000 0x15000 0x16000 0x17000 0x18000 0x19000 0x1A000 0x1B000 0x1C000 0x1D000 0x1E000 0x1F000 0x20000 0x21000 0x22000 0x23000 0x24000 0x25000 0x26000 0x27000 0x28000 0x29000 0x2A000 0x2B000 0x2C000 0x2D000 0x2E000 0x2F000 0x30000 0x31000 0x32000 0x33000 0x34000 0x35000 0x36000 0x37000 0x38000 0x39000 0x3A000 0x3B000 0x3C000 0x3D000 0x3E000 0x3F000 0x40000 0x41000 0x42000 0x43000 0x44000 0x45000 0x46000 0x47000 0x48000 0x49000 0x4A000 0x4B000 0x4C000 0x4D000 0x4E000 0x4F000 0x50000 0x51000 0x52000 0x53000 0x54000 0x55000 0x56000 0x57000 0x58000 0x59000 0x5A000 0x5B000 0x5C000 0x5D000 0x5E000 0x5F000 0x60000 0x61000 0x62000 0x63000 0x64000 0x65000 0x66000 0x67000 0x68000 0x69000 0x6A000 0x6B000 0x6C000 0x6D000 0x6E000 0x6F000 0x70000 0x71000 0x72000 0x73000 0x74000 0x75000 0x76000 0x77000 0x78000 0x79000 0x7A000 0x7B000 0x7C000 0x7D000 0x7E000 0x7F000 0x80000 0x81000 0x82000 0x83000 0x84000 0x85000 0x86000 0x87000 0x88000 0x89000 0x8A000 0x8B000 0x8C000 0x8D000 0x8E000 0x8F000 0x90000 0x91000 0x92000
+2026-12-14 10:47:57,899 WARNING NOTE: the package's head differs from the device's in sectors 0x00000 0x01000 0x02000 0x03000. The head 0x0000..0x3FFF is NEVER written; only the application sectors are.
+2026-12-14 10:47:57,899 INFO    Sectors to write in 0x4000..0x92FFF: 143
+2026-12-14 10:47:57,933 INFO    Transporter data port /dev/cu.wchusbserial110
+2026-12-14 10:47:57,933 INFO    Step 3/4: Transporter
+2026-12-14 10:47:57,933 INFO    Waiting up to 60 s for the FM-1 (status) ...
+2026-12-14 10:47:57,944 INFO    Status      uboot=1 v15=0 loader=1 loader_running=1
+2026-12-14 10:47:57,944 INFO    Step 4/4: write + verify
+2026-12-14 10:47:57,959 INFO    Info        OK key=980F type=3 id=B36014
+2026-12-14 10:47:57,959 INFO    Chip key 980F and flash B36014 (1 MiB): this is an FM-1 in UBOOT
+2026-12-14 10:47:57,959 INFO    Fresh full read ...
+2026-12-14 10:49:28,998 INFO    Package region 0x0..0x92FFF equals --ref; device-data sectors changed since --ref: none
+2026-12-14 10:49:28,999 INFO    
+2026-12-14 10:49:28,999 INFO    About to WRITE the FM-1 flash through the Transporter:
+2026-12-14 10:49:28,999 INFO      port      /dev/cu.wchusbserial110
+2026-12-14 10:49:28,999 INFO      package   srjci3.fwsc
+2026-12-14 10:49:28,999 INFO      identity  FM-1_015 = official M-VAVE V15 (sha256 verified)
+2026-12-14 10:49:29,000 INFO      sectors   143 of 4 KiB in 0x4000..0x92FFF (head 0x0000-0x3FFF never written)
+2026-12-14 10:49:29,000 INFO      --ref     backups/fm1-transporter-dump-20261214-104506.bin
+2026-12-14 10:49:29,000 INFO    
+2026-12-14 10:49:43,460 INFO    Writing 143 sectors. Do not switch anything off now.
+2026-12-14 10:50:42,937 INFO    143 sectors written
+2026-12-14 10:50:42,937 INFO    Final full read ...
+2026-12-14 10:52:13,978 INFO    Final full read EQUALS the expected image (sha256 149356dd05a8086ff89d382a907f5fb27f66e7eb1fbe790f2c6c30af8246c639)
+2026-12-14 10:52:13,978 INFO    
+Done: the application area is written and verified. Now:
+  1. Switch the FM-1 off.
+  2. Unplug the three Transporter wires (D+, D-, GND) from the FM-1.
+  3. Switch the FM-1 on. Stock V15 shows a live screen.
+
+2026-12-14 10:52:13,980 INFO    

@@ -1,0 +1,38 @@
+# ESP32-S3 FM-1 Transporter, first hardware recovery, 2026-12-14
+# Board: ESP32-S3 DevKitC-1 clone (CH340K UART), firmware env:full.
+# FM-1: dark, no USB device in any mode; flash B36014, stock V16 boot head.
+# Left column: seconds since the monitor opened the port. The FM-1 was
+# switched on about 307 s in (it had been left off while wiring was checked).
+
+   0.209 # [       493 us] FM-1 Transporter, ESP32-S3 port. D+=GPIO20 D-=GPIO19 GND, no VBUS.
+   0.209 # [      2302 us] wl82loader built in (24064 bytes)
+   0.209 # [     32665 us] Keep the FM-1 OFF until the key runs, then switch it ON.
+   0.419 # [    232994 us] PINCHECK: D+ drive->read 0 (D- saw 0), D- drive->read 0 (D+ saw 0): a line reads LOW while driven HIGH - shorted to GND?
+         (note: wording of this build; the FM-1 was attached and switched off, and its
+          protection diodes clamp the lines. Current firmware says so instead.)
+   0.419 # [    233087 us] KEY: sending 0x16EF, D+ clock / D- data. Switch the FM-1 ON now.
+   0.419 # [    240568 us] data line probe responds (not proof of a target)
+   2.397 # [   2233545 us] KEY: 4052 packets
+   4.374 # [   4233930 us] KEY: 8104 packets
+         [... 150 more 'KEY: N packets' lines, one every 2 s ...]
+ 306.501 # [ 306290180 us] KEY: 619956 packets
+ 307.644 # [ 307421118 us] ACK (data line held low) after 622247 packets
+ 307.644 # [ 307423108 us] PULSE: D+ high 1.99 ms after the ACK, sending 4 us pulses every 1 ms
+ 307.644 # [ 307430721 us] PULSE: D+ low blip at 7.2 ms, ignored
+ 317.626 # [ 317423515 us] PULSE: 10000 ms of pulses (10001), D+=1 - handing off
+ 317.626 # [ 317423662 us] HANDOFF: pulses stopped, USB pad + root port on in 85 us
+ 317.732 # [ 317514898 us] HOST: new device addr=1 (91.2 ms after host start)
+ 317.732 # [ 317515394 us] DEVICE DESCRIPTOR: VID=4C4A PID=8057 bcdDevice=0300 bcdUSB=0110 class=00 ep0=64
+ 317.732 # [ 317515560 us]   interface 0 alt 0: class=08/06/50 endpoints=2
+ 317.732 # [ 317515604 us]     endpoint 81 attr=02 maxpacket=64
+ 317.732 # [ 317515635 us]     endpoint 01 attr=02 maxpacket=64
+ 317.732 # [ 317515990 us] HOST: MSC bulk OUT=01 IN=81 (IN mps 64)
+ 317.732 # [ 317516120 us] HOST: first CBW in 1500 ms
+ 319.191 # [ 319016207 us] GET MAX LUN: 0
+ 319.191 # [ 319016288 us] INQUIRY attempt 1 (1501.4 ms after mount)
+ 319.191 # [ 319016848 us] INQUIRY OK: vendor="WL82    " product="UBOOT1.00       " rev="1.00"
+ 319.191 # [ 319016955 us] UBOOT READY: enumerated and answered INQUIRY.
+ 319.191 # [ 319016994 us] JL: uploading wl82loader (24064 bytes) to 01C02000
+ 319.296 # [ 319103280 us] JL: loader running
+ 319.296 # [ 319103528 us] JL: loader USB buffer 32768 bytes, reading 4096 at a time
+ 319.296 # [ 319103569 us] JL: loader up, keepalive running
