@@ -52,8 +52,10 @@ plain-cable routes in MvaveFM1Unbricker are simpler.
 - [PlatformIO](https://platformio.org/) (CLI or VS Code), Python 3 with `pyserial`.
 - A checkout of [MvaveFM1Unbricker](https://github.com/Quixotic7/MvaveFM1Unbricker), tested at
   `331f848`, next to this repository.
-- The official M-VAVE **V15** package (`FM-1.fwsc`, identity `FM-1_015`, file sha256
-  `db1642b2...`). See "V15, not V16" below.
+- The official M-VAVE **V15** package (identity `FM-1_015`, file sha256 `db1642b2...`).
+  M-VAVE only offers V16 now. `python3 tools/fetch_v15.py` downloads V15 from the community
+  archive [Quixotic7/FM1Backups](https://github.com/Quixotic7/FM1Backups) and refuses it unless
+  the sha256 matches. See "V15, not V16" below.
 - A multimeter helps.
 
 ## Wiring
@@ -139,11 +141,12 @@ printed even with nothing attached and means nothing on its own.
    If nothing happens within about 10 s of switching on, switch the FM-1 off, wait 5 s, and
    switch it on again. The ROM only takes the key at power-on.
 
-4. Check the identity, then take the backup. Both are read-only:
+4. Get V15 if you don't have it (`python3 tools/fetch_v15.py`, writes `FM-1-V15.fwsc`). Then
+   check the identity and take the backup. Both are read-only:
 
    ```sh
    python3 tools/fm1_s3_recover.py --port /dev/cu.wchusbserial110 info
-   python3 tools/fm1_s3_recover.py --port /dev/cu.wchusbserial110 dump backups --v15 FM-1.fwsc
+   python3 tools/fm1_s3_recover.py --port /dev/cu.wchusbserial110 dump backups --v15 FM-1-V15.fwsc
    ```
 
    `info` must say `key=980F type=3 id=856014` or `id=B36014`. `dump` reads the whole flash twice,
@@ -152,8 +155,8 @@ printed even with nothing attached and means nothing on its own.
 5. Restore. Run the dry run first, then the write (it asks you to type `WRITE`):
 
    ```sh
-   python3 tools/fm1_s3_recover.py --port /dev/cu.wchusbserial110 restore FM-1.fwsc --ref backups/<dump>.bin --verify-v15
-   python3 tools/fm1_s3_recover.py --port /dev/cu.wchusbserial110 restore FM-1.fwsc --ref backups/<dump>.bin --verify-v15 --write
+   python3 tools/fm1_s3_recover.py --port /dev/cu.wchusbserial110 restore FM-1-V15.fwsc --ref backups/<dump>.bin --verify-v15
+   python3 tools/fm1_s3_recover.py --port /dev/cu.wchusbserial110 restore FM-1-V15.fwsc --ref backups/<dump>.bin --verify-v15 --write
    ```
 
    It writes only the application sectors in `0x4000..0x92FFF`. Each sector is erased, written
@@ -220,5 +223,6 @@ Design notes and timing: [docs/PORTING.md](docs/PORTING.md).
 
 ## License
 
-MIT, see [LICENSE](LICENSE). `wl82loader.bin` is JieLi's code. It is not included and not
-covered by this license.
+MIT, see [LICENSE](LICENSE). `wl82loader.bin` is JieLi's code, and the `.fwsc` packages are
+M-VAVE's firmware. Neither is included in this repository or covered by this license; the
+fetch scripts download them from the projects that host them and check their hashes.
